@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DALACE SHOP — Брендовая одежда</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23171717'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='32' fill='white'%3EM%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <button class="icon-button menu-button" aria-label="Открыть меню">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="brand" href="#">DALACE SHOP</a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="#catalog" data-scroll="catalog">Новинки</a>
+      <a href="#catalog" data-scroll="catalog" data-category="Одежда">Одежда</a>
+      <a href="#catalog" data-scroll="catalog" data-category="Обувь">Обувь</a>
+      <a href="#catalog" data-scroll="catalog" data-category="Аксессуары">Аксессуары</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button" aria-label="Поиск" id="searchButton">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>
+      </button>
+      <button class="icon-button" aria-label="Избранное">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z"/></svg>
+      </button>
+      <button class="icon-button cart-button" aria-label="Корзина" id="cartButton">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L21 7H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="admin-button" id="adminButton">Редактировать</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-image" id="heroImage"></div>
+      <div class="hero-copy">
+        <p class="eyebrow" id="heroEyebrow">Новая коллекция / 2026</p>
+        <h1 id="heroTitle">Форма будущего</h1>
+        <button class="text-link" data-scroll="catalog">Смотреть коллекцию <span>↗</span></button>
+      </div>
+    </section>
+
+    <section class="catalog" id="catalog">
+      <div class="catalog-heading">
+        <div>
+          <p class="eyebrow">Новое поступление</p>
+          <h2>Коллекция сезона</h2>
+        </div>
+        <div class="filters" id="filters" aria-label="Фильтр категорий">
+          <button class="filter active" data-filter="Все">Все</button>
+          <button class="filter" data-filter="Одежда">Одежда</button>
+          <button class="filter" data-filter="Обувь">Обувь</button>
+          <button class="filter" data-filter="Аксессуары">Аксессуары</button>
+        </div>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <section class="manifesto">
+      <p class="eyebrow">Maison philosophy</p>
+      <p class="manifesto-text" id="manifestoText">Мы создаём вещи вне времени — точные в крое, понятные в форме и особенные в каждой детали.</p>
+    </section>
+  </main>
+
+  <aside class="search-panel" id="searchPanel" aria-hidden="true">
+    <button class="panel-close" id="searchClose" aria-label="Закрыть поиск">×</button>
+    <label for="searchInput">Поиск</label>
+    <input id="searchInput" type="search" placeholder="Название или категория" />
+  </aside>
+
+  <aside class="cart-panel" id="cartPanel" aria-hidden="true">
+    <div class="panel-header">
+      <h2>Корзина</h2>
+      <button class="panel-close" id="cartClose" aria-label="Закрыть корзину">×</button>
+    </div>
+    <div id="cartItems" class="cart-items">
+      <p class="empty-cart">Корзина пуста</p>
+    </div>
+  </aside>
+
+  <aside class="admin-panel" id="adminPanel" aria-hidden="true">
+    <div class="panel-header">
+      <h2>Редактор магазина</h2>
+      <button class="panel-close" id="adminClose" aria-label="Закрыть редактор">×</button>
+    </div>
+    <div class="admin-content">
+      <label>Заголовок главного экрана
+        <input type="text" id="editHeroTitle" />
+      </label>
+      <label>Подзаголовок
+        <input type="text" id="editHeroEyebrow" />
+      </label>
+      <label>Фото главного экрана
+        <input type="url" id="editHeroImage" placeholder="URL изображения" />
+      </label>
+      <label>Текст под коллекцией
+        <textarea id="editManifesto" rows="4"></textarea>
+      </label>
+      <button class="primary-button" id="saveContent">Сохранить изменения</button>
+
+      <div class="admin-divider"></div>
+      <h3>Карточка товара</h3>
+      <label>Выберите товар
+        <select id="productSelect"></select>
+      </label>
+      <label>Название
+        <input type="text" id="editProductName" />
+      </label>
+      <label>Цена
+        <input type="number" id="editProductPrice" />
+      </label>
+      <label>Фото товара
+        <input type="url" id="editProductImage" />
+      </label>
+      <button class="primary-button" id="saveProduct">Обновить товар</button>
+      <button class="reset-button" id="resetStore">Сбросить магазин</button>
+    </div>
+  </aside>
+  <div class="overlay" id="overlay"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
